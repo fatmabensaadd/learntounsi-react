@@ -1,0 +1,141 @@
+/* ================================
+   PAGE DE PAIEMENT – DESIGN PREMIUM
+================================ */
+
+/* Container global */
+.payment-container {
+  min-height: 100vh;
+  padding: 50px 20px;
+  background: linear-gradient(135deg, #234138, #7CA982, #C5E782);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Carte de paiement */
+.payment-card {
+  width: 100%;
+  max-width: 480px;
+  background: #ffffff;
+  padding: 35px;
+  border-radius: 20px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+  animation: fadeIn 0.5s ease-out;
+}
+
+/* Titre */
+.payment-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #234138;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Sous-titre */
+.payment-subtitle {
+  font-size: 1.1rem;
+  text-align: center;
+  color: #7CA982;
+  margin-bottom: 25px;
+}
+
+/* Détails du paiement */
+.payment-details {
+  background: #f8faf7;
+  padding: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(124, 169, 130, 0.25);
+  margin-bottom: 30px;
+}
+
+.payment-details p {
+  margin: 6px 0;
+  font-size: 1rem;
+  color: #234138;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* Bouton payer */
+.pay-btn {
+  width: 100%;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #C2A83E, #C5E782);
+  border: none;
+  color: #234138;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+  box-shadow: 0 6px 15px rgba(194, 168, 62, 0.25);
+}
+
+.pay-btn:hover {
+  transform: translateY(-3px);
+  opacity: 0.95;
+}
+
+/* Bouton retour */
+.back-btn {
+  margin-top: 15px;
+  width: 100%;
+  padding: 12px 20px;
+  background: #fff;
+  color: #234138;
+  border: 2px solid #7CA982;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #f2fdf2;
+}
+
+/* Loader style Paymee */
+.payment-loader {
+  margin: 20px auto;
+  border: 5px solid #e5eccd;
+  border-top: 5px solid #C2A83E;
+  border-radius: 50%;
+  width: 55px;
+  height: 55px;
+  animation: spin 1s linear infinite;
+}
+
+/* Animation Loader */
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from {
+    transform: translateY(25px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+  .payment-card {
+    padding: 25px;
+  }
+
+  .payment-title {
+    font-size: 1.6rem;
+  }
+
+  .pay-btn {
+    font-size: 1rem;
+  }
+}

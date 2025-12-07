@@ -1,0 +1,56 @@
+/* src/views/course/coursParM.css */
+.cours-container {
+  padding: 28px;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #E0EEC6 0%, #C5E782 40%, #7CA982 100%);
+  color: #243E36;
+  font-family: Arial, sans-serif;
+}
+
+.cours-title {
+  font-size: 28px;
+  margin-bottom: 18px;
+  color: #243E36;
+}
+
+.text-box, .pdf-box {
+  background: #ffffff;
+  padding: 18px;
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  margin-bottom: 18px;
+}
+
+.open-pdf {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, #C2A83E, #7CA982);
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.cours-actions {
+  display:flex;
+  gap:12px;
+  justify-content: flex-end;
+}
+
+.back-btn {
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: transparent;
+  border: 1px solid rgba(36,62,54,0.12);
+}
+
+.primary-btn {
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: linear-gradient(90deg,#C2A83E,#7CA982);
+  color: white;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}

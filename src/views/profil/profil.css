@@ -1,0 +1,287 @@
+/* ===========================
+   PAGE PROFIL – DESIGN PREMIUM
+=========================== */
+.profil-container {
+  min-height: 100vh;
+  padding: 120px 40px 60px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 50%, #f0f7f4 100%);
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  color: #234138;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+/* ===========================
+   TITRE DE PAGE
+=========================== */
+.profil-title {
+  font-size: 2.8rem;
+  font-weight: 800;
+  text-align: center;
+  color: #234138;
+  margin-bottom: 40px;
+  letter-spacing: -0.5px;
+  position: relative;
+  text-shadow: 0 2px 4px rgba(35, 65, 56, 0.1);
+}
+
+.profil-title::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background: linear-gradient(90deg, #C2A83E, #C5E782);
+  border-radius: 2px;
+}
+
+/* ===========================
+   INFO UTILISATEUR
+=========================== */
+.profil-info {
+  background: linear-gradient(135deg, #ffffff 0%, #f8fdf9 100%);
+  padding: 30px;
+  border-radius: 20px;
+  max-width: 800px;
+  margin: 0 auto 40px;
+  box-shadow:
+    0 4px 12px rgba(35, 65, 56, 0.08),
+    0 8px 28px rgba(35, 65, 56, 0.06);
+  border: 1px solid rgba(124, 169, 130, 0.1);
+  animation: fadeInUp 0.8s ease-out;
+}
+
+.profil-info p {
+  font-size: 1.1rem;
+  margin: 8px 0;
+  color: #234138;
+  font-weight: 500;
+}
+
+/* Barre de progression */
+.progress-bar {
+  width: 100%;
+  height: 16px;
+  background: rgba(124, 169, 130, 0.25);
+  border-radius: 10px;
+  overflow: hidden;
+  margin: 8px 0 12px 0;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #C2A83E, #C5E782);
+  border-radius: 10px;
+  transition: width 0.6s ease;
+}
+
+.progress-text {
+  font-size: 0.95rem;
+  color: #234138;
+  font-weight: 600;
+}
+
+
+/* ===========================
+   ONGLETS
+=========================== */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 30px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  padding: 12px 22px;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #234138;
+  background: rgba(255, 255, 255, 0.7);
+  border: 2px solid rgba(124, 169, 130, 0.25);
+  border-radius: 12px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.tab:hover {
+  background: rgba(197, 231, 130, 0.15);
+  border-color: rgba(197, 231, 130, 0.4);
+  transform: translateY(-2px);
+}
+
+.tab.active {
+  background: linear-gradient(135deg, #C2A83E, #C5E782);
+  color: #234138;
+  border-color: transparent;
+  box-shadow: 0 4px 15px rgba(194, 168, 62, 0.3);
+}
+
+/* ===========================
+   TABLEAU DES ACHATS
+=========================== */
+.achat-table {
+  max-width: 1000px;
+  margin: 0 auto;
+  animation: fadeInUp 1s ease-out;
+}
+
+.achat-table h3 {
+  font-size: 1.6rem;
+  color: #234138;
+  margin-bottom: 20px;
+  text-align: center;
+  font-weight: 700;
+}
+
+.achat-table table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow:
+    0 4px 12px rgba(35, 65, 56, 0.08),
+    0 8px 24px rgba(35, 65, 56, 0.06);
+}
+
+.achat-table thead {
+  background: linear-gradient(90deg, #C2A83E, #C5E782);
+  color: #234138;
+}
+
+.achat-table th {
+  padding: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.achat-table td {
+  padding: 14px;
+  font-size: 0.95rem;
+  color: #234138;
+  border-bottom: 1px solid rgba(124, 169, 130, 0.15);
+}
+
+.achat-table tr:nth-child(even) {
+  background: rgba(248, 253, 249, 0.8);
+}
+
+/* ===========================
+   RESPONSIVE
+=========================== */
+@media (max-width: 768px) {
+  .profil-container {
+    padding: 100px 20px 40px;
+  }
+  .profil-title {
+    font-size: 2.4rem;
+  }
+  .profil-info {
+    padding: 20px;
+  }
+  .achat-table table {
+    font-size: 0.85rem;
+  }
+}
+
+/* ===========================
+   ANIMATIONS
+=========================== */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.profil-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 8px 0;
+}
+
+.profil-line span {
+  flex: 1;
+  color: #234138;
+  font-weight: 500;
+}
+
+.icon-edit, .icon-save {
+  cursor: pointer;
+  margin-left: 10px;
+  color: #C2A83E;
+  transition: 0.2s;
+}
+
+.icon-edit:hover {
+  color: #e0b949;
+}
+
+.icon-save {
+  color: #73b56d;
+}
+
+.edit-input {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid #7CA982;
+  outline: none;
+}
+/* ================================
+   TABLEAU : COURS CONSULTÉS
+================================ */
+
+.consult-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 25px;
+  background: #ffffff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+}
+
+/* En-tête */
+.consult-table thead {
+  background: linear-gradient(135deg, #C2A83E, #C5E782);
+  color: #234138;
+}
+
+.consult-table th {
+  padding: 14px 22px;
+  font-size: 1rem;
+  text-align: left;
+  letter-spacing: 0.5px;
+}
+
+/* Corps */
+.consult-table td {
+  padding: 14px 22px;
+  font-size: 0.95rem;
+  color: #234138;
+  border-bottom: 1px solid rgba(124, 169, 130, 0.2);
+}
+
+/* Dernière ligne sans bord */
+.consult-table tr:last-child td {
+  border-bottom: none;
+}
+
+/* Survol */
+.consult-table tbody tr:hover {
+  background: rgba(197, 231, 130, 0.15);
+  transition: 0.3s ease;
+}
+
+/* Espacement général autour */
+.consult-section {
+  margin-top: 20px;
+  padding: 20px;
+}
