@@ -1,5 +1,5 @@
 /* ===========================
-   LAYOUT GLOBAL - UX PROFESSIONNEL
+   LAYOUT GLOBAL
 =========================== */
 .home-container {
   display: flex;
@@ -8,546 +8,247 @@
   font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
   color: #234138;
   padding-top: 80px;
-  position: relative;
 }
 
 /* ===========================
-   SIDEBAR GAUCHE - DESIGN ÉLÉVÉ ET PROFESSIONNEL
+   SIDEBAR
 =========================== */
 .sidebar {
   width: 320px;
-  background: linear-gradient(160deg, #1a332a 0%, #234138 50%, #2a4d42 100%);
+  background: linear-gradient(160deg, #1a332a, #234138, #2a4d42);
   padding: 35px 25px;
   border-radius: 0 28px 28px 0;
-  box-shadow: 
-    6px 0 25px rgba(26, 51, 42, 0.25),
-    inset -2px 0 0 rgba(255, 255, 255, 0.08),
-    0 8px 32px rgba(26, 51, 42, 0.15);
+  box-shadow: 6px 0 25px rgba(26, 51, 42, 0.25);
   display: flex;
   flex-direction: column;
   height: calc(100vh - 100px);
   position: sticky;
   top: 90px;
-  backdrop-filter: blur(15px);
-  margin: 10px 0 10px 10px;
-  border: 1px solid rgba(197, 231, 130, 0.05);
-  z-index: 10;
-  transform: translateY(-10px);
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-}
-
-.sidebar:hover {
-  box-shadow: 
-    8px 0 30px rgba(26, 51, 42, 0.3),
-    inset -2px 0 0 rgba(255, 255, 255, 0.1),
-    0 12px 40px rgba(26, 51, 42, 0.2);
-  transform: translateY(-12px);
-}
-
-.sidebar::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 1px;
-  background: linear-gradient(90deg, 
-    transparent 0%, 
-    rgba(197, 231, 130, 0.3) 50%, 
-    transparent 100%);
 }
 
 .sidebar h3 {
-  color: #C5E782;
+  color: #c5e782;
   font-size: 20px;
   margin-bottom: 35px;
   text-transform: uppercase;
-  letter-spacing: 1px;
   font-weight: 700;
-  padding-bottom: 18px;
   border-bottom: 2px solid rgba(197, 231, 130, 0.25);
-  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-  position: relative;
+  padding-bottom: 15px;
 }
 
-.sidebar h3::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 60px;
-  height: 2px;
-  background: linear-gradient(90deg, #C2A83E, #C5E782);
-  border-radius: 2px;
-}
-
-/* Boutons catégorie - Design premium */
 .sidebar button {
-  padding: 16px 20px;
-  font-size: 15px;
-  background: rgba(255, 255, 255, 0.03);
+  padding: 15px 18px;
+  background: rgba(255, 255, 255, 0.05);
   color: #e8f5e8;
   border: none;
   border-radius: 14px;
   cursor: pointer;
-  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
-  text-align: left;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  font-weight: 500;
-  position: relative;
-  overflow: hidden;
-  border: 1px solid rgba(197, 231, 130, 0.08);
-  backdrop-filter: blur(10px);
   margin-bottom: 10px;
-}
-
-.sidebar button::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, 
-    transparent, 
-    rgba(197, 231, 130, 0.1), 
-    transparent);
-  transition: left 0.6s ease;
-}
-
-.sidebar button:hover::before {
-  left: 100%;
+  transition: all 0.3s ease;
 }
 
 .sidebar button:hover {
-  background: rgba(197, 231, 130, 0.12);
-  color: #ffffff;
-  transform: translateX(8px) translateY(-2px);
-  border-color: rgba(197, 231, 130, 0.2);
-  box-shadow: 
-    0 4px 20px rgba(197, 231, 130, 0.15),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  background: rgba(197, 231, 130, 0.15);
+  transform: translateX(6px);
 }
 
-/* Bouton actif - État premium */
 .sidebar button.active {
-  background: linear-gradient(135deg, 
-    rgba(194, 168, 62, 0.2) 0%, 
-    rgba(197, 231, 130, 0.15) 100%);
-  color: #C2A83E;
-  border-left: 6px solid #C2A83E;
-  border-color: rgba(194, 168, 62, 0.3);
+  background: linear-gradient(135deg, rgba(194,168,62,0.25), rgba(197,231,130,0.2));
+  color: #c2a83e;
   font-weight: 600;
-  transform: translateX(4px);
-  box-shadow: 
-    inset 0 2px 8px rgba(194, 168, 62, 0.2),
-    0 4px 16px rgba(194, 168, 62, 0.15);
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
-}
-
-.sidebar button.active::after {
-  content: '';
-  position: absolute;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 8px;
-  height: 8px;
-  background: #C2A83E;
-  border-radius: 50%;
-  box-shadow: 0 0 12px #C2A83E;
+  border-left: 5px solid #c2a83e;
 }
 
 /* ===========================
-   SECTION DES CARTES - GRID MODERNE
+   SECTION CARTES
 =========================== */
 .cards-section {
   flex: 1;
-  padding: 45px 40px;
+  padding: 45px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
   gap: 35px;
-  align-content: start;
-  margin-left: 10px;
-}
-
-/* Message de chargement */
-.cards-section > p {
-  grid-column: 1 / -1;
-  text-align: center;
-  font-size: 18px;
-  color: #7CA982;
-  padding: 40px;
-  font-style: italic;
 }
 
 /* ===========================
-   CARTE DU COURS - DESIGN AMÉLIORÉ
+   CARTE
 =========================== */
 .card {
   background: #ffffff;
   border-radius: 16px;
-  box-shadow: 
-    0 2px 8px rgba(35, 65, 56, 0.06),
-    0 4px 20px rgba(35, 65, 56, 0.08);
-  padding: 0;
   overflow: hidden;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  border: 1px solid rgba(124, 169, 130, 0.12);
-  display: flex;
-  flex-direction: column;
-  height: 100%;
+  box-shadow: 0 4px 20px rgba(35, 65, 56, 0.08);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
   position: relative;
-}
-
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 4px;
-  background: linear-gradient(90deg, #C2A83E, #C5E782);
-  transform: scaleX(0);
-  transition: transform 0.4s ease;
-}
-
-.card:hover::before {
-  transform: scaleX(1);
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  box-shadow: 
-    0 8px 25px rgba(35, 65, 56, 0.12),
-    0 16px 40px rgba(35, 65, 56, 0.1);
+  transform: translateY(-6px);
+  box-shadow: 0 10px 30px rgba(35, 65, 56, 0.15);
 }
 
-/* Container d'image */
+/* ===========================
+   IMAGE
+=========================== */
 .card-image-container {
-  position: relative;
-  width: 100%;
   height: 200px;
-  overflow: hidden;
-  background: linear-gradient(135deg, #7CA982, #C5E782);
+  background: linear-gradient(135deg, #7ca982, #c5e782);
 }
 
-.card img {
+.card-image-container img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.3s ease;
 }
 
-.card:hover img {
-  transform: scale(1.05);
-}
-
-/* Contenu de la carte */
+/* ===========================
+   CONTENU
+=========================== */
 .card-content {
   padding: 24px;
-  flex: 1;
   display: flex;
   flex-direction: column;
-  background: #ffffff;
-  position: relative;
-  z-index: 2;
 }
 
-.card h2 {
-  margin: 0 0 12px 0;
+.card-content h2 {
   font-size: 20px;
-  color: #234138;
   font-weight: 700;
-  line-height: 1.4;
-  min-height: 56px;
-  display: flex;
-  align-items: center;
+  color: #234138;
+  margin-bottom: 10px;
 }
 
-.card p {
+.card-content p {
   font-size: 14px;
   color: #5a7d63;
-  line-height: 1.6;
   margin-bottom: 20px;
   flex: 1;
 }
 
-/* Conteneur des boutons amélioré */
+/* ===========================
+   BOUTONS
+=========================== */
 .card-buttons {
   display: flex;
   flex-direction: column;
   gap: 12px;
-  margin-top: 20px;
+  position: relative;
+  padding-bottom: 40px;
 }
-
-/* ===========================
-   BOUTONS PERSONNALISÉS - ACCÉDER VS ACHETER
-=========================== */
-
-/* Bouton "Accéder" - Version gratuite/consultation */
+.already-bought {
+  color: green;
+  font-weight: bold;
+}
+/* Bouton accéder */
 .btn-acceder {
-  display: block;
   width: 100%;
-  padding: 14px 20px;
-  background: linear-gradient(135deg, #234138 0%, #2a4d42 100%);
-  color: #ffffff;
-  text-align: center;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
+  padding: 14px;
+  background: linear-gradient(135deg, #234138, #2a4d42);
+  color: white;
   border: none;
   border-radius: 12px;
+  font-weight: 700;
   cursor: pointer;
   transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(35, 65, 56, 0.25);
-  letter-spacing: 0.5px;
 }
 
 .btn-acceder:hover {
-  background: linear-gradient(135deg, #2a4d42 0%, #326857 100%);
-  transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(35, 65, 56, 0.35);
+  background: linear-gradient(135deg, #2a4d42, #326857);
 }
 
-/* Bouton "Acheter" - Version premium */
+/* ===========================
+   ✅ BOUTON ACHETER — JAUNE
+=========================== */
 .btn-acheter {
-  display: block;
   width: 100%;
-  padding: 14px 20px;
-  background: linear-gradient(135deg, #C2A83E 0%, #D4B74A 100%);
-  color: #1a332a;
-  text-align: center;
-  text-decoration: none;
-  font-weight: 700;
-  font-size: 15px;
+  padding: 14px;
+  background: linear-gradient(135deg, #ffd700 0%, #ffd700 100%);
+  color: #1f2937;
   border: none;
   border-radius: 12px;
+  font-weight: 800;
   cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(194, 168, 62, 0.25);
   letter-spacing: 0.5px;
-  position: relative;
-  overflow: hidden;
-}
-
-.btn-acheter::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, 
-    transparent, 
-    rgba(255, 255, 255, 0.3), 
-    transparent);
-  transition: left 0.5s ease;
-}
-
-.btn-acheter:hover::before {
-  left: 100%;
+  box-shadow: 0 4px 14px rgba(250, 204, 21, 0.4);
+  transition: all 0.3s ease;
 }
 
 .btn-acheter:hover {
-  background: linear-gradient(135deg, #D4B74A 0%, #E8CC5C 100%);
+  background: linear-gradient(135deg, #ffd700 0%, #ffd700 100%);
   transform: translateY(-3px);
-  box-shadow: 0 6px 15px rgba(194, 168, 62, 0.35);
-  color: #1a332a;
+  box-shadow: 0 6px 18px rgba(250, 204, 21, 0.55);
 }
 
-/* Prix mis en évidence */
+/* Prix */
 .price-highlight {
-  font-size: 1.2em;
-  font-weight: 800;
-  color: #349221;
-  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
-}
-
-/* Badge de prix */
-.price-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, #C2A83E, #D4B74A);
-  color: #1a332a;
-  padding: 4px 10px;
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 700;
-  margin-left: 8px;
-  vertical-align: middle;
-  box-shadow: 0 2px 4px rgba(194, 168, 62, 0.3);
+  font-weight: 900;
 }
 
 /* ===========================
-   ANIMATIONS POUR LES CARTES
+   ICÔNE PANIER
 =========================== */
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.add-cart-icon {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+  width: 42px;
+  height: 42px;
+  background: #2f6f4e;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(47, 111, 78, 0.35);
+  transition: transform 0.25s ease, background 0.25s ease;
 }
 
-.card {
-  animation: fadeInUp 0.6s ease-out;
+.add-cart-icon:hover {
+  background: #1f4f38;
+  transform: scale(1.15);
 }
-
-.card:nth-child(2) { animation-delay: 0.1s; }
-.card:nth-child(3) { animation-delay: 0.2s; }
-.card:nth-child(4) { animation-delay: 0.3s; }
 
 /* ===========================
-   RESPONSIVE DESIGN AMÉLIORÉ
+   RESPONSIVE
 =========================== */
-@media (max-width: 1200px) {
-  .sidebar {
-    width: 280px;
-    margin: 8px 0 8px 8px;
-  }
-  
-  .cards-section {
-    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-    gap: 30px;
-    padding: 35px 30px;
-  }
-}
-
-@media (max-width: 1024px) {
+@media (max-width: 768px) {
   .home-container {
     flex-direction: column;
   }
-  
+
   .sidebar {
     width: 100%;
     height: auto;
+    border-radius: 0;
     position: relative;
-    top: 0;
-    border-radius: 0 0 20px 20px;
-    margin: 0;
-    transform: none;
-    padding: 25px 20px;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
   }
-  
-  .sidebar h3 {
-    width: 100%;
-    text-align: center;
-    margin-bottom: 20px;
-  }
-  
-  .sidebar h3::after {
-    left: 50%;
-    transform: translateX(-50%);
-  }
-  
-  .sidebar button {
-    min-width: 200px;
-    text-align: center;
-    justify-content: center;
-  }
-  
-  .sidebar button.active {
-    border-left: none;
-    border-bottom: 4px solid #C2A83E;
-  }
-  
-  .cards-section {
-    margin-left: 0;
-    padding: 30px 25px;
-  }
-}
 
-@media (max-width: 768px) {
   .cards-section {
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-    gap: 25px;
-    padding: 25px 20px;
-  }
-  
-  .card-image-container {
-    height: 180px;
-  }
-  
-  .card-content {
-    padding: 20px;
-  }
-  
-  .card h2 {
-    font-size: 18px;
-    min-height: 50px;
-  }
-  
-  .btn-acceder,
-  .btn-acheter {
-    padding: 12px 16px;
-    font-size: 14px;
-  }
-}
-
-@media (max-width: 640px) {
-  .cards-section {
+    padding: 25px;
     grid-template-columns: 1fr;
-    gap: 20px;
-    padding: 20px 16px;
-  }
-  
-  .sidebar {
-    padding: 20px 16px;
-  }
-  
-  .sidebar button {
-    min-width: 160px;
-    padding: 14px 16px;
-    font-size: 14px;
   }
 }
+/* =====================================================
+   FORÇAGE ABSOLU DU BOUTON ACHETER EN JAUNE
+===================================================== */
 
-@media (max-width: 480px) {
-  .home-container {
-    padding-top: 70px;
-  }
-  
-  .sidebar h3 {
-    font-size: 18px;
-    margin-bottom: 15px;
-  }
-  
-  .cards-section {
-    padding: 16px 12px;
-  }
-  
-  .card-image-container {
-    height: 160px;
-  }
+.btn-acheter.btn-acheter-jaune {
+  background: linear-gradient(135deg, #C2A83E
+  0%, #C2A83E
+
+  100%) !important;
+  color: #1f2937 !important;
+  box-shadow: 0 4px 16px rgba(250, 204, 21, 0.45) !important;
+  border: none !important;
 }
 
-/* Focus states pour l'accessibilité */
-.sidebar button:focus,
-.btn-acceder:focus,
-.btn-acheter:focus {
-  outline: 2px solid #C2A83E;
-  outline-offset: 2px;
-}
+.btn-acheter.btn-acheter-jaune:hover {
+  background: linear-gradient(135deg, #C2A83E
 
-/* Animation pour le chargement */
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.cards-section > p {
-  animation: pulse 2s infinite;
+0%, #C2A83E
+ 100%) !important;
+  color: #1f2937 !important;
+  transform: translateY(-3px) !important;
+  box-shadow: 0 6px 20px rgb(205, 227, 122)
+  !important;
 }

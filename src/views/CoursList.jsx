@@ -6,7 +6,7 @@ import Course from "../models/course";
 import Card from "../components/Card";
 import Navbar from "../components/Navbar";
 import { FiEdit, FiTrash2, FiPlus, FiBarChart2 } from "react-icons/fi";
-import { db } from "../api/firebase";
+import { db } from "../services/firebase/firebaseConfig";
 import { collection, query, where, getDocs } from "firebase/firestore";
 
 const CoursList = () => {

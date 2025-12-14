@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import Matiere from "../models/matieres";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "../services/firebase/firebaseConfig";
+import { addToPanier } from "../services/firebase/panierService";
+
 
 export function useHomeViewModel() {
   const [activeCategory, setActiveCategory] = useState("all");

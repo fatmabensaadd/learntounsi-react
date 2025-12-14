@@ -427,3 +427,44 @@
   color: green;
   font-weight: bold;
 }
+/* =====================================================
+   ICÔNE PANIER — FORMATIONS (même design que Accueil)
+===================================================== */
+
+.course-card {
+  position: relative;
+}
+
+.course-buttons {
+  position: relative;
+  padding-bottom: 40px;
+}
+
+.add-cart-icon {
+  position: absolute;
+  bottom: 5px;
+  right: 5px;
+
+  width: 42px;
+  height: 42px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #2f6f4e;
+  color: #ffffff;
+
+  border-radius: 50%;
+  font-size: 18px;
+
+  cursor: pointer;
+  box-shadow: 0 6px 15px rgba(47, 111, 78, 0.35);
+
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.add-cart-icon:hover {
+  background-color: #1f4f38;
+  transform: scale(1.15);
+}

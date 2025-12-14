@@ -1,4 +1,4 @@
-import { db } from "./firebase"; // chemin relatif correct après le déplacement
+import { db } from "../services/firebase/firebaseConfig"; // chemin relatif correct après le déplacement
 
 import { collection, addDoc, updateDoc, deleteDoc, doc, onSnapshot } from "firebase/firestore";
 

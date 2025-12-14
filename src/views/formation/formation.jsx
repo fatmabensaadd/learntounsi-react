@@ -1,5 +1,8 @@
 import { useEffect, useState } from "react";
 import { auth, db } from "../../services/firebase/firebaseConfig";
+import { FaShoppingCart } from "react-icons/fa";
+import { addToPanier } from "../../services/firebase/panierService";
+
 import {
   collection,
   query,
@@ -68,6 +71,25 @@ export default function Formations() {
             <div className="course-card-content">
               <h3>{course.titre}</h3>
               <p>{course.description}</p>
+              <FaShoppingCart
+                className="add-cart-icon"
+                title="Ajouter au panier"
+                onClick={async () => {
+                  if (!user) return navigate("/connexion");
+
+                  await addToPanier(user.uid, {
+                    id: course.id,        // ✅ id, PAS coursId
+                    type: "cours",        // ✅ IMPORTANT
+                    titre: course.titre,
+                    image: course.image,
+                    prix: course.prix,
+                  });
+                  
+
+                  window.alert("Article ajouté au panier 🛒");
+                }}
+              />
+
 
               <div className="course-buttons">
 

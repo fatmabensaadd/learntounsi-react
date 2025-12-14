@@ -20,9 +20,12 @@ import PaymentPage from "./views/PagesCours/PaymentPage";
 import PaymentSuccess from "./views/PagesCours/paymensucc.jsx";
 import WaitingPayment from "./views/PagesCours/waitingP.jsx";
 import PaymentSuccM from "./views/PagesCours/paymentsuccm.jsx";
+import PaymentSuccessPanier from "./views/panier/PaymentSuccessPanier";
 import AdminInterface from "./views/AdminInterface.jsx";
 import CoursList from "./views/CoursList.jsx";
 import UserList from "./views/UserList.jsx";
+import Panier from "./views/panier/Panier";
+
 
 function App() {
   const [user, loading] = useAuthState(auth);
@@ -104,6 +107,11 @@ function App() {
         <Route path="/payment-success" element={<PaymentSuccess />} />
         <Route path="/waiting-payment" element={<WaitingPayment />} />
         <Route path="/paymentsuccm" element={<PaymentSuccM />} />
+        <Route path="/panier" element={<Panier />} />
+        <Route path="/payment-success-panier" element={<PaymentSuccessPanier />} />
+
+
+
         {/* admin */}
 
         <Route path="/admin" element={<AdminInterface />} />

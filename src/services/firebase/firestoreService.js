@@ -1,6 +1,8 @@
 // pour la recuperation du cours
 import { doc, getDoc, collection, query, where, getDocs } from "firebase/firestore";
 import { db } from "../../services/firebase/firebaseConfig";
+import {addDoc, updateDoc, deleteDoc,onSnapshot } from "firebase/firestore";
+
 
 // ✔ Récupération d'un cours par ID (existante)
 export async function getCourse(coursId) {
@@ -39,3 +41,47 @@ export async function getUserData(uid) {
     return null;
   }
 }
+export const fetchMatieres = (callback) => {
+  return onSnapshot(collection(db, "matiere"), snapshot => {
+    const data = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+    callback(data);
+  });
+};
+
+export const saveMatiere = async (matiere, id = null) => {
+  const { id: _, ...data } = matiere; // ✅ suppression du champ id
+
+  if (id) {
+    await updateDoc(doc(db, "matiere", id), data);
+  } else {
+    await addDoc(collection(db, "matiere"), data);
+  }
+};
+
+export const deleteMatiere = async (id) => {
+  await deleteDoc(doc(db, "matiere", id));
+};
+
+// Cours
+export const fetchCoursByMatiere = (matiereTitre, callback) => {
+  return onSnapshot(collection(db, "cours"), snapshot => {
+    const data = snapshot.docs
+      .map(doc => ({ id: doc.id, ...doc.data() }))
+      .filter(c => c.matiere === matiereTitre);
+    callback(data);
+  });
+};
+
+export const saveCours = async (cours, id = null) => {
+  const { id: _, ...data } = cours; // ✅ suppression du champ id
+
+  if (id) {
+    await updateDoc(doc(db, "cours", id), data);
+  } else {
+    await addDoc(collection(db, "cours"), data);
+  }
+};
+
+export const deleteCours = async (id) => {
+  await deleteDoc(doc(db, "cours", id));
+};

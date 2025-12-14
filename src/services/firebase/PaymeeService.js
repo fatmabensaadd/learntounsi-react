@@ -22,9 +22,12 @@ const PaymeeService = {
 
         // 🔥 On passe LE VRAI ID DU COURS + LE TITRE
         return_url:
-          type === "matiere"
-            ? `${DOMAIN}/paymentsuccm?matiere_id=${realCourseId}&price=${amount}`
-            : `${DOMAIN}/payment-success?course_id=${realCourseId}&price=${amount}`,
+          type === "panier"
+            ? `${DOMAIN}/payment-success-panier?price=${amount}`
+            : type === "matiere"
+              ? `${DOMAIN}/paymentsuccm?matiere_id=${realCourseId}&price=${amount}`
+              : `${DOMAIN}/payment-success?course_id=${realCourseId}&price=${amount}`,
+      
 
         cancel_url: `${DOMAIN}/payment-cancel`,
         webhook_url: `${DOMAIN}/webhook`,

@@ -6,11 +6,16 @@ import "./header.css";
 import { logoutUser } from "../../services/firebase/firebaseAuth";
 import { auth } from "../../services/firebase/firebaseConfig";
 import { useAuthState } from "react-firebase-hooks/auth";
+import { FaShoppingCart } from "react-icons/fa";
+import { useCartViewModel } from "../../viewmodels/useCartViewModel";
+
 
 function Header() {
   const [user] = useAuthState(auth);
   const navigate = useNavigate();
   const location = useLocation();
+  const { cartCount } = useCartViewModel();
+
 
   const handleLogout = async () => {
     await logoutUser();
@@ -51,6 +56,16 @@ function Header() {
             <button onClick={handleLogout} className="btn-auth logout">
               Déconnexion
             </button>
+            {/* 🛒 PANIER */}
+            <FaShoppingCart
+              className="cart-icon-header"
+              title="Mon panier"
+              onClick={() => navigate("/panier")}
+            />
+            {cartCount > 0 && (
+              <span className="cart-badge-header">{cartCount}</span>
+            )}
+            
           </>
         ) : (
           <>

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { db } from "../api/firebase";
+import { db } from "../services/firebase/firebaseConfig";
 import { collection, onSnapshot } from "firebase/firestore";
 
 export const useUsers = () => {

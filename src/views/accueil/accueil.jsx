@@ -4,8 +4,12 @@ import { useNavigate } from "react-router-dom";
 import { auth, db } from "../../services/firebase/firebaseConfig";
 import { collection, query, where, onSnapshot } from "firebase/firestore";
 import PaymeeService from "../../services/firebase/PaymeeService";
+import { addToPanier } from "../../services/firebase/panierService";
+
 import { useEffect, useState } from "react";
 import "./accueil.css";
+import { FaShoppingCart } from "react-icons/fa";
+
 
 function Accueil() {
   const navigate = useNavigate();
@@ -103,45 +107,68 @@ function Accueil() {
 
                     {/* ACHAT MATIÈRE */}
                     {!currentUser ? (
-                      <button className="btn-acheter disabled" onClick={() => navigate("/connexion")}>
+                      <button
+                        className="btn-acheter disabled"
+                        onClick={() => navigate("/connexion")}
+                      >
                         Connectez-vous pour acheter
                       </button>
                     ) : isBought ? (
-                      <span className="btn-deja">✔ Déjà acheté</span>
+                      <span className="already-bought">✔ Déjà acheté</span>
                     ) : (
-                      <button
-                        className="btn-acheter"
-                        onClick={async () => {
-                          const payment = await PaymeeService.initiatePayment({
-                            amount: Number(matiere.prix),
-                            note: `Achat abonnement : ${matiere.title}`,
-                            firstName: currentUser.displayName || "Client",
-                            lastName: "LearnTounsi",
-                            email: currentUser.email,
-                            phone: "20123456",
-                            orderId: matiere.id.substring(0, 12),
+                      <>
+                        {/* BOUTON ACHETER */}
+                        <button
+                          className="btn-acheter btn-acheter-jaune"
+                          onClick={async () => {
+                            const payment = await PaymeeService.initiatePayment({
+                              amount: Number(matiere.prix),
+                              note: `Achat abonnement : ${matiere.title}`,
+                              firstName: currentUser.displayName || "Client",
+                              lastName: "LearnTounsi",
+                              email: currentUser.email,
+                              phone: "20123456",
+                              orderId: matiere.id.substring(0, 12),
+                              title: matiere.id,
+                              realCourseId: matiere.id,
+                              type: "matiere",
+                            });
 
-                            // 🔥 ON ENVOIE L’ID, PAS LE NOM
-                            title: matiere.id,
-                            realCourseId: matiere.id,
-                            type: "matiere",
-                          });
+                            if (!payment?.data?.payment_url) {
+                              alert("Erreur Paymee : " + payment?.message);
+                              return;
+                            }
 
-                          if (!payment?.data?.payment_url) {
-                            alert("Erreur Paymee : " + payment?.message);
-                            return;
-                          }
+                            navigate("/payment", {
+                              state: { paymentUrl: payment.data.payment_url },
+                            });
+                          }}
+                        >
+                          Acheter – <span className="price-highlight">{matiere.prix} TND</span>
+                        </button>
 
-                          navigate("/payment", {
-                            state: { paymentUrl: payment.data.payment_url }
-                          });
-                        }}
-                      >
-                        Acheter – <span className="price-highlight">{matiere.prix} TND</span>
-                      </button>
+                        {/* 🛒 AJOUT AU PANIER */}
+                        <FaShoppingCart
+                          className="add-cart-icon"
+                          title="Ajouter au panier"
+                          onClick={async () => {
+                            if (!currentUser) return navigate("/connexion");
+
+                            await addToPanier(currentUser.uid, {
+                              id: matiere.id,
+                              type: "matiere",
+                              titre: matiere.title,
+                              image: matiere.image,
+                              prix: matiere.prix,
+                            });
+                            
+                            window.alert("Article ajouté au panier 🛒");
+                          }}
+                        />
+                      </>
                     )}
-
                   </div>
+
                 </div>
               </motion.div>
             );

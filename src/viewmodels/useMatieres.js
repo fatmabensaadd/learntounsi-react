@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { fetchMatieres, saveMatiere, deleteMatiere } from "../api/firebaseService";
+import { fetchMatieres, saveMatiere, deleteMatiere } from "../services/firebase/firestoreService";
 
 export const useMatieres = () => {
   const [matieres, setMatieres] = useState([]);

@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { fetchCoursByMatiere, saveCours, deleteCours } from "../api/firebaseService";
+import { fetchCoursByMatiere, saveCours, deleteCours } from "../services/firebase/firestoreService";
 
 export const useCours = (matiereTitre) => {
   const [cours, setCours] = useState([]);
