@@ -11,12 +11,17 @@ export const fetchMatieres = (callback) => {
 };
 
 export const saveMatiere = async (matiere, id = null) => {
+  // Supprime le champ 'id' pour éviter undefined
+  const matiereData = { ...matiere };
+  delete matiereData.id;
+
   if (id) {
-    await updateDoc(doc(db, "matiere", id), matiere);
+    await updateDoc(doc(db, "matiere", id), matiereData);
   } else {
-    await addDoc(collection(db, "matiere"), matiere);
+    await addDoc(collection(db, "matiere"), matiereData);
   }
 };
+
 
 export const deleteMatiere = async (id) => {
   await deleteDoc(doc(db, "matiere", id));

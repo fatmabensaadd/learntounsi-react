@@ -1,20 +1,53 @@
-import React from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { FiLogIn } from "react-icons/fi";
 
-const Navbar = () => {
+const Navbar = ({ admin }) => {
   const navigate = useNavigate();
+  const [showProfile, setShowProfile] = useState(false);
+
+  const handleLogout = () => {
+    // Supprimer session / token si nécessaire
+    localStorage.removeItem("admin"); 
+    // Rediriger vers page connexion
+    navigate("/connexion");  // <- ici c'est la route correcte
+  };
 
   return (
-    <header className="header" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 20px", borderBottom: "1px solid #ccc" }}>
-      <div className="logo-header" style={{ display: "flex", alignItems: "center", gap: "10px" }}>
-        <span className="platform-name">Learn Tounsi - Interface Admin</span>
+    <header className="navbar">
+      <div className="navbar-left">
+        <span className="navbar-title">Learn Tounsi - Interface Admin</span>
       </div>
 
-      <div className="header-right" style={{ display: "flex", gap: "15px" }}>
-        <button onClick={() => navigate("/")}>Gestion de cours</button>
-        <button onClick={() => navigate("/users")}>Liste utilisateurs</button>
-        <button onClick={() => navigate("/stats")}>Statistiques</button>
-        <button onClick={() => navigate("/account")}>Compte</button>
+      <div className="navbar-right">
+        <button className="navbar-btn" onClick={() => navigate("/admin")}>
+          Gestion de cours
+        </button>
+
+        <button className="navbar-btn" onClick={() => navigate("/users")}>
+          Liste utilisateurs
+        </button>
+
+        <button
+          className="navbar-btn login-btn"
+          onClick={() => setShowProfile(!showProfile)}
+        >
+          <FiLogIn />
+        </button>
+
+        {showProfile && (
+          <div
+  className="profile-menu" 
+   
+>
+  <p className="profile-name">{admin?.name || "Admin"}</p>
+  <p className="profile-email">{admin?.email || "hendchahed@gmail.com"}</p>
+  <button className="logout-btn" onClick={handleLogout}>
+    Se déconnecter
+  </button>
+</div>
+
+        )}
       </div>
     </header>
   );

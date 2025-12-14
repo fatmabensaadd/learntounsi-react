@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-
+import '../index.css';
 const Card = ({ to, children, className = "", ...props }) => {
   // Si `to` est défini, on utilise un Link, sinon juste un div
   const Wrapper = to ? Link : "div";

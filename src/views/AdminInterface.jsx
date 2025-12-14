@@ -1,44 +1,56 @@
+// src/views/AdminInterface.jsx
 import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
-import { useMatieres } from "../viewmodels/useMatieres";
-import { useUsers } from "../viewmodels/useUsers";
 import Modal from "../components/Modal";
-import Matiere from "../models/matieres";
 import Card from "../components/Card";
 import Navbar from "../components/Navbar";
-import { FiEdit, FiTrash2, FiPlus, FiUsers } from "react-icons/fi";
+import { FiEdit, FiTrash2, FiPlus } from "react-icons/fi";
+import "../index.css";
+
+import MatiereClass from "../models/matieres";
+import { fetchMatieres, saveMatiere, deleteMatiere } from "../api/firebaseService";
+
+import { collection, getDocs } from "firebase/firestore";
+import { db } from "../services/firebase/firebaseConfig";
 
 const AdminInterface = () => {
   const navigate = useNavigate();
-  const { matieres, saveMatiere, deleteMatiere } = useMatieres();
-  const { users } = useUsers();
 
+  const [matieres, setMatieres] = useState([]);
   const [showModal, setShowModal] = useState(false);
-  const [current, setCurrent] = useState(new Matiere());
+  const [current, setCurrent] = useState(new MatiereClass());
   const [editId, setEditId] = useState(null);
 
-  const [showAbonnes, setShowAbonnes] = useState(false);
-  const [abonnesParMatiere, setAbonnesParMatiere] = useState({});
+  const [showStats, setShowStats] = useState(false);
+  const [abonnesCount, setAbonnesCount] = useState({});
 
-  // 🔥 Corriger le calcul des abonnés : utiliser "title"
   useEffect(() => {
-    const map = {};
+    const unsubscribe = fetchMatieres((data) => setMatieres(data));
+    return () => unsubscribe && unsubscribe();
+  }, []);
 
-    matieres.forEach((matiere) => {
-      map[matiere.title] = users.filter(
-        (u) => u.abonnes && u.abonnes.includes(matiere.title)
-      );
-    });
+  useEffect(() => {
+    const fetchAbonnements = async () => {
+      const snapshot = await getDocs(collection(db, "abonnement"));
+      const map = {};
 
-    setAbonnesParMatiere(map);
-  }, [matieres, users]);
+      snapshot.docs.forEach((doc) => {
+        const { matiere_id } = doc.data();
+        map[matiere_id] = (map[matiere_id] || 0) + 1;
+      });
+
+      setAbonnesCount(map);
+    };
+
+    fetchAbonnements();
+  }, []);
 
   const openModal = (matiere = null) => {
     if (matiere) {
       setCurrent({ ...matiere });
       setEditId(matiere.id);
     } else {
-      setCurrent(new Matiere());
+      setCurrent(new MatiereClass());
       setEditId(null);
     }
     setShowModal(true);
@@ -52,42 +64,52 @@ const AdminInterface = () => {
   return (
     <div className="admin-interface">
       <Navbar />
-
       <h1>Gestion des matières</h1>
 
-      {/* Bouton Liste des abonnés */}
-      <div style={{ marginTop: "10px", display: "flex", justifyContent: "flex-end" }}>
-        <button
-          onClick={() => setShowAbonnes(true)}
-          style={{
-            padding: "8px 12px",
-            fontSize: "16px",
-            display: "flex",
-            alignItems: "center",
-            gap: "5px",
-            cursor: "pointer",
-          }}
-        >
-          <FiUsers /> Liste des abonnés
-        </button>
-      </div>
-
-      {/* Bouton ajouter matière */}
-      <button className="add-btn" onClick={() => openModal()}>
-        <FiPlus /> Ajouter matière
+      {/* Bouton statistiques */}
+      <button
+        onClick={() => setShowStats(true)}
+        style={{
+          position: "fixed",
+          top: "90px",
+          right: "30px",
+          width: "70px",
+          height: "70px",
+          borderRadius: "50%",
+          backgroundColor: "#FFD700",
+          border: "none",
+          fontSize: "32px",
+          cursor: "pointer",
+          boxShadow: "0px 4px 10px rgba(0,0,0,0.25)",
+          zIndex: 1,
+        }}
+      >
+        📊
       </button>
 
+      {/* Bouton ajouter */}
+      <button className="add-btn" onClick={() => openModal()}>
+        <FiPlus />
+      </button>
+
+      {/* Liste matières */}
       <div className="container">
         {matieres.map((m) => (
           <Card
             key={m.id}
-            onClick={() => navigate(`/cours/${encodeURIComponent(m.title)}`)}
+            onClick={() =>
+              navigate(`/admin/cours/${encodeURIComponent(m.titre)}`)
+            }
             style={{ cursor: "pointer" }}
           >
-            <h3 className="card-title">{m.title}</h3>
+            <h3 className="card-title">{m.titre}</h3>
             <p className="card-desc">{m.description}</p>
             <p className="card-category">{m.category}</p>
             <p className="card-prix">{m.prix} DT</p>
+
+            <p style={{ fontWeight: "bold", marginTop: "8px" }}>
+              Abonnés : {abonnesCount[m.id] || 0}
+            </p>
 
             <div className="btns">
               <button
@@ -101,33 +123,38 @@ const AdminInterface = () => {
               </button>
 
               <button
-                className="delete-btn"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  deleteMatiere(m.id);
-                }}
-              >
-                <FiTrash2 /> Supprimer
-              </button>
+  className="delete-btn"
+  onClick={(e) => {
+    e.stopPropagation();
+    if (window.confirm("Voulez-vous vraiment supprimer cette matière ?")) {
+      deleteMatiere(m.id);
+    }
+  }}
+>
+  <FiTrash2 /> Supprimer
+</button>
+
             </div>
           </Card>
         ))}
       </div>
 
-      {/* Modal ajouter / modifier */}
+      {/* Modal Ajouter / Modifier */}
       {showModal && (
         <Modal onClose={() => setShowModal(false)}>
           <h2>{editId ? "Modifier" : "Ajouter"} Matière</h2>
 
           <input
             placeholder="Titre"
-            value={current.title || ""}
-            onChange={(e) => setCurrent({ ...current, title: e.target.value })}
+            value={current.titre}
+            onChange={(e) =>
+              setCurrent({ ...current, titre: e.target.value })
+            }
           />
 
           <input
             placeholder="Description"
-            value={current.description || ""}
+            value={current.description}
             onChange={(e) =>
               setCurrent({ ...current, description: e.target.value })
             }
@@ -135,43 +162,58 @@ const AdminInterface = () => {
 
           <input
             placeholder="Catégorie"
-            value={current.category || ""}
+            value={current.category}
             onChange={(e) =>
               setCurrent({ ...current, category: e.target.value })
             }
           />
 
           <input
-            placeholder="Prix"
             type="number"
-            value={current.prix || ""}
-            onChange={(e) => setCurrent({ ...current, prix: e.target.value })}
+            placeholder="Prix"
+            value={current.prix}
+            onChange={(e) =>
+              setCurrent({ ...current, prix: Number(e.target.value) })
+            }
           />
 
-          <button onClick={save}>{editId ? "Modifier" : "Ajouter"}</button>
+          <button onClick={save}>
+            {editId ? "Modifier" : "Ajouter"}
+          </button>
         </Modal>
       )}
 
-      {/* Modal : liste des abonnés */}
-      {showAbonnes && (
-        <Modal onClose={() => setShowAbonnes(false)}>
-          <h2>Liste des abonnés par matière</h2>
+      {/* Modal Statistiques avec max-height */}
+      {showStats && (
+        <Modal onClose={() => setShowStats(false)}>
+          <h2>Abonnés par matière</h2>
 
-          {matieres.map((m) => (
-            <div key={m.id} style={{ marginBottom: "15px" }}>
-              <h3>
-                {m.title} ({abonnesParMatiere[m.title]?.length || 0})
-              </h3>
-
-              <ul>
-                {abonnesParMatiere[m.title]?.map((u) => (
-                  <li key={u.id}>
-                    {u.prenom} {u.nom} - {u.email}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* ✅ CONTENEUR SCROLLABLE */}
+          <div
+            style={{
+              maxHeight: "60vh",
+              overflowY: "auto",
+              marginTop: "10px",
+              paddingRight: "5px",
+            }}
+          >
+            {matieres.map((m) => (
+              <div
+                key={m.id}
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  padding: "12px 0",
+                  borderBottom: "1px solid #ddd",
+                }}
+              >
+                <span style={{ fontWeight: "600" }}>{m.titre}</span>
+                <span style={{ fontWeight: "700" }}>
+                  {abonnesCount[m.id] || 0}
+                </span>
+              </div>
+            ))}
+          </div>
         </Modal>
       )}
     </div>
