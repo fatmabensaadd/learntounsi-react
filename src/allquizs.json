@@ -1,0 +1,92 @@
+{
+  "Base_de_Donnees": {
+    "Chapitre_1_Introduction_aux_Bases_de_Donnees": [
+      {
+        "question": "Quel est l’objectif principal d’une base de données ?",
+        "options": [
+          "Afficher des pages web",
+          "Stocker et organiser des données de façon structurée",
+          "Compiler des programmes",
+          "Sécuriser un réseau"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Quel avantage principal offre l’utilisation d’un SGBD ?",
+        "options": [
+          "Augmenter la vitesse du processeur",
+          "Réduire la redondance des données",
+          "Créer des graphiques",
+          "Remplacer les systèmes d’exploitation"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Quel niveau décrit la vision globale des données indépendamment du stockage ?",
+        "options": ["Interne", "Conceptuel", "Physique", "Externe"],
+        "correct": 1
+      }
+    ],
+    "Chapitre_2_Modelisation_des_Bases_de_Donnees": [
+      {
+        "question": "Le modèle Entité-Association sert à :",
+        "options": [
+          "Écrire des requêtes SQL",
+          "Décrire la structure logique des données",
+          "Configurer un serveur",
+          "Créer des interfaces graphiques"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Une entité représente :",
+        "options": [
+          "Une action",
+          "Un objet du monde réel",
+          "Une requête",
+          "Un index"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Quel élément permet de relier deux entités ?",
+        "options": ["Attribut", "Association", "Clé primaire", "Index"],
+        "correct": 1
+      }
+    ]
+  },
+  "Soft_Skills": {
+    "Chapitre_3_Prise_de_Parole_en_Public": [
+      {
+        "question": "Quelle est la première étape pour réussir une prise de parole en public ?",
+        "options": [
+          "Improviser",
+          "Préparer et structurer son discours",
+          "Parler rapidement",
+          "Lire ses slides"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Quel facteur aide à réduire le trac ?",
+        "options": [
+          "Le manque de préparation",
+          "La respiration et la répétition",
+          "Parler sans pauses",
+          "Éviter le public"
+        ],
+        "correct": 1
+      },
+      {
+        "question": "Quel élément renforce la crédibilité de l’orateur ?",
+        "options": [
+          "Une voix monotone",
+          "Un message clair et structuré",
+          "Un discours trop long",
+          "L’absence de contact visuel"
+        ],
+        "correct": 1
+      }
+    ]
+  }
+}

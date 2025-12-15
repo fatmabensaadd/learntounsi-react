@@ -1,0 +1,6 @@
+# Forcer GitHub à reconnaître Node comme langage principal
+package.json linguist-language=Node
+package-lock.json linguist-language=Node
+
+*.js linguist-language=JavaScript
+*.jsx linguist-language=JavaScript
